@@ -1,0 +1,37 @@
+{
+  "name": "sap-smart-bounty-agent",
+  "version": "0.1.0",
+  "description": "Autonomous SAP + Ace Data Cloud bounty agent with x402 payment workflow support.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "demo": "tsx src/cli.ts run --dry-run",
+    "live": "tsx src/cli.ts run --live",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@acedatacloud/sdk": "^2026.504.2",
+    "@acedatacloud/x402-client": "^2026.531.5",
+    "@coral-xyz/anchor": "^0.32.1",
+    "@oobe-protocol-labs/synapse-client-sdk": "^2.0.6",
+    "@oobe-protocol-labs/synapse-sap-sdk": "^0.19.8",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "commander": "^14.0.2",
+    "dotenv": "^17.3.1",
+    "ethers": "^6.15.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "ws": "^8.20.1"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Synapse Smart Bounty Agent",
+  "version": "0.1.0",
+  "description": "Autonomous market-intelligence and content workflow that discovers SAP tools, consumes Ace Data Cloud AI services, and supports x402 payments.",
+  "protocols": ["sap", "x402", "acedatacloud"],
+  "capabilities": [
+    {
+      "id": "acedata:serp-google",
+      "protocolId": "acedatacloud",
+      "version": "1.0.0",
+      "description": "Search the web for live market and competitor signals."
+    },
+    {
+      "id": "acedata:chat-analysis",
+      "protocolId": "acedatacloud",
+      "version": "1.0.0",
+      "description": "Summarize research into an execution plan."
+    },
+    {
+      "id": "acedata:image-generation",
+      "protocolId": "acedatacloud",
+      "version": "1.0.0",
+      "description": "Generate a visual demo asset from the strategy."
+    },
+    {
+      "id": "sap:sentinel-check",
+      "protocolId": "sap",
+      "version": "1.0.0",
+      "description": "Use Synapse Sentinel as a network validation step."
+    }
+  ],
+  "pricing": [
+    {
+      "tierId": "standard",
+      "pricePerCall": 1000,
+      "rateLimit": 60,
+      "tokenType": "sol",
+      "settlementMode": "x402"
+    }
+  ]
+}
