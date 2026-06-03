@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">SAP Smart Bounty Agent hero banner</title>
+  <desc id="desc">Autonomous SAP and Ace Data Cloud bounty agent with discovery, AI execution, x402 payments, and reports.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0c1024"/>
+      <stop offset="0.42" stop-color="#172b48"/>
+      <stop offset="1" stop-color="#143d37"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1">
+      <stop offset="0" stop-color="#58f2c2"/>
+      <stop offset="1" stop-color="#66a6ff"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" rx="0" fill="url(#bg)"/>
+  <path d="M0 310 C220 250 300 390 520 320 C780 238 870 300 1200 210 L1200 420 L0 420 Z" fill="#101833" opacity="0.72"/>
+  <path d="M0 342 C250 270 350 418 575 348 C795 278 940 360 1200 250" fill="none" stroke="#58f2c2" stroke-width="2" opacity="0.28"/>
+  <circle cx="1030" cy="82" r="92" fill="#58f2c2" opacity="0.08"/>
+  <circle cx="1030" cy="82" r="48" fill="#66a6ff" opacity="0.12"/>
+  <g filter="url(#softGlow)">
+    <circle cx="1010" cy="90" r="5" fill="#58f2c2">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1085" cy="142" r="4" fill="#ffd166">
+      <animate attributeName="opacity" values="1;0.25;1" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="935" cy="144" r="3" fill="#f48fb1">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="72" y="102" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#58f2c2">SAP + Ace Data Cloud + x402</text>
+  <text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="#ffffff">Smart Bounty Agent</text>
+  <text x="72" y="212" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" fill="#d5e8f0">Discovers tools, runs AI services, probes payments, and writes bounty-ready receipts.</text>
+  <g transform="translate(72 265)">
+    <rect width="158" height="48" rx="10" fill="#ffffff" opacity="0.08" stroke="#58f2c2" stroke-opacity="0.55"/>
+    <text x="24" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">SAP Discovery</text>
+    <path d="M172 24 L216 24" stroke="#58f2c2" stroke-width="2"/>
+    <path d="M210 18 L216 24 L210 30" fill="none" stroke="#58f2c2" stroke-width="2"/>
+    <rect x="232" width="154" height="48" rx="10" fill="#ffffff" opacity="0.08" stroke="#66a6ff" stroke-opacity="0.55"/>
+    <text x="257" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Ace Services</text>
+    <path d="M402 24 L446 24" stroke="#66a6ff" stroke-width="2"/>
+    <path d="M440 18 L446 24 L440 30" fill="none" stroke="#66a6ff" stroke-width="2"/>
+    <rect x="462" width="144" height="48" rx="10" fill="#ffffff" opacity="0.08" stroke="#ffd166" stroke-opacity="0.6"/>
+    <text x="501" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">x402</text>
+    <path d="M622 24 L666 24" stroke="#ffd166" stroke-width="2"/>
+    <path d="M660 18 L666 24 L660 30" fill="none" stroke="#ffd166" stroke-width="2"/>
+    <rect x="682" width="136" height="48" rx="10" fill="#ffffff" opacity="0.08" stroke="#f48fb1" stroke-opacity="0.6"/>
+    <text x="718" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Report</text>
+  </g>
+</svg>

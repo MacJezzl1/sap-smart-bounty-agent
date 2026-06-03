@@ -4,6 +4,7 @@ import { createRunId } from "../utils/hash.js";
 import { writeJsonFile, writeTextFile } from "../utils/json.js";
 import { fileSafeTimestamp, nowIso } from "../utils/time.js";
 import { BudgetGuard } from "./BudgetGuard.js";
+import { BountyScorer } from "./BountyScorer.js";
 import { SmartPlanner } from "./SmartPlanner.js";
 import { AceDataCloudGateway } from "../services/AceDataCloudGateway.js";
 import { SapGateway } from "../services/SapGateway.js";
@@ -13,12 +14,14 @@ export class AutonomousBountyAgent {
   private readonly sap: SapGateway;
   private readonly ace: AceDataCloudGateway;
   private readonly budget: BudgetGuard;
+  private readonly scorer: BountyScorer;
 
   constructor(private readonly config: AgentConfig) {
     this.planner = new SmartPlanner(config);
     this.sap = new SapGateway(config);
     this.ace = new AceDataCloudGateway(config);
     this.budget = new BudgetGuard(config.maxRunBudgetUsdc);
+    this.scorer = new BountyScorer();
   }
 
   async run(): Promise<RunReport> {
@@ -56,6 +59,19 @@ export class AutonomousBountyAgent {
     const metrics = await this.sap.recordMetrics(services.filter((service) => service.status === "success").length);
     const completedAt = nowIso();
 
+    const budget = this.budget.snapshot();
+    const reportDraft = {
+      mode: this.config.mode,
+      sap: {
+        registration,
+        discovery: discoveryResult.receipt,
+        sentinel,
+        metrics
+      },
+      services,
+      budget
+    };
+
     const report: RunReport = {
       id,
       mode: this.config.mode,
@@ -70,7 +86,8 @@ export class AutonomousBountyAgent {
       },
       plan,
       services,
-      budget: this.budget.snapshot(),
+      score: this.scorer.score(reportDraft),
+      budget,
       summary: {
         title: "Autonomous SAP + Ace Data Cloud bounty workflow",
         bullets: this.planner.buildRunSummary(plan, services.length),
@@ -119,6 +136,10 @@ function renderMarkdown(report: RunReport): string {
     .map((tool) => `- ${tool.name} (${tool.capability}) score ${tool.score}: ${tool.reasons.join(", ")}`)
     .join("\n");
 
+  const scoreLines = report.score.checks
+    .map((check) => `- ${check.label}: ${check.status} (${check.points}/${check.maxPoints}) - ${check.details}`)
+    .join("\n");
+
   return [
     `# ${report.summary.title}`,
     "",
@@ -127,6 +148,12 @@ function renderMarkdown(report: RunReport): string {
     `Goal: ${report.goal}`,
     `Started: ${report.startedAt}`,
     `Completed: ${report.completedAt}`,
+    `Score: ${report.score.total}/${report.score.maxTotal} (${report.score.percentage}%)`,
+    `Rating: ${report.score.rating}`,
+    "",
+    "## Bounty Readiness Score",
+    "",
+    scoreLines,
     "",
     "## SAP Receipts",
     "",

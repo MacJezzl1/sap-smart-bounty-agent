@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal demo output</title>
+  <desc id="desc">Terminal output showing the dry-run demo completed successfully.</desc>
+  <rect width="900" height="360" rx="16" fill="#07101f"/>
+  <rect width="900" height="44" rx="16" fill="#11192f"/>
+  <circle cx="30" cy="22" r="6" fill="#ff6b6b"/>
+  <circle cx="52" cy="22" r="6" fill="#ffd166"/>
+  <circle cx="74" cy="22" r="6" fill="#58f2c2"/>
+  <text x="116" y="28" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#bcd6df">sap-smart-bounty-agent</text>
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="18">
+    <text x="42" y="86" fill="#58f2c2">$ npm run demo</text>
+    <text x="42" y="126" fill="#d5e8f0">SAP registration: success</text>
+    <text x="42" y="160" fill="#d5e8f0">SAP discovery: success</text>
+    <text x="42" y="194" fill="#d5e8f0">Synapse Sentinel: success</text>
+    <text x="42" y="228" fill="#d5e8f0">Ace services: search, chat, image</text>
+    <text x="42" y="262" fill="#d5e8f0">Bounty score: demo-ready</text>
+    <text x="42" y="302" fill="#66a6ff">Report written to reports/latest.md</text>
+  </g>
+</svg>

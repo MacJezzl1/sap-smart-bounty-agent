@@ -104,6 +104,23 @@ export interface SapReceipt {
   error?: string | undefined;
 }
 
+export interface BountyScoreCheck {
+  id: string;
+  label: string;
+  status: "passed" | "partial" | "missing";
+  points: number;
+  maxPoints: number;
+  details: string;
+}
+
+export interface BountyScore {
+  total: number;
+  maxTotal: number;
+  percentage: number;
+  rating: "demo-ready" | "live-ready" | "needs-work";
+  checks: BountyScoreCheck[];
+}
+
 export interface RunReport {
   id: string;
   mode: AgentMode;
@@ -118,6 +135,7 @@ export interface RunReport {
   };
   plan: WorkflowPlan;
   services: ServiceReceipt[];
+  score: BountyScore;
   budget: {
     maxUsdc: number;
     estimatedUsdc: number;

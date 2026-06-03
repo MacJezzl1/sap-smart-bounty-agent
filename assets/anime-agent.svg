@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Anime-style agent mascot</title>
+  <desc id="desc">A friendly anime-style AI agent mascot holding an x402 payment card beside a terminal.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#11192f"/>
+      <stop offset="1" stop-color="#0d3c3a"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#273a8a"/>
+      <stop offset="0.55" stop-color="#7b5cff"/>
+      <stop offset="1" stop-color="#58f2c2"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="1">
+      <stop offset="0" stop-color="#58f2c2"/>
+      <stop offset="1" stop-color="#66a6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="430" rx="22" fill="url(#panel)"/>
+  <g opacity="0.7">
+    <circle cx="98" cy="72" r="5" fill="#58f2c2">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="632" cy="78" r="6" fill="#ffd166">
+      <animate attributeName="opacity" values="1;0.25;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="686" cy="282" r="4" fill="#f48fb1">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(92 64)">
+    <rect x="330" y="42" width="275" height="226" rx="18" fill="#07101f" stroke="#58f2c2" stroke-opacity="0.35"/>
+    <text x="354" y="82" font-family="Cascadia Code, Consolas, monospace" font-size="15" fill="#58f2c2">$ npm run demo</text>
+    <text x="354" y="116" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#d5e8f0">SAP discovery: success</text>
+    <text x="354" y="148" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#d5e8f0">Sentinel: success</text>
+    <text x="354" y="180" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#d5e8f0">Ace services: 3</text>
+    <text x="354" y="212" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#d5e8f0">Score: demo-ready</text>
+    <rect x="354" y="230" width="180" height="10" rx="5" fill="#10253f"/>
+    <rect x="354" y="230" width="142" height="10" rx="5" fill="#58f2c2">
+      <animate attributeName="width" values="48;142;142" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <ellipse cx="186" cy="332" rx="126" ry="24" fill="#000000" opacity="0.22"/>
+    <path d="M92 222 C74 275 84 326 188 326 C292 326 306 276 282 222 Z" fill="#18274b" stroke="#66a6ff" stroke-opacity="0.35"/>
+    <path d="M122 218 C143 260 222 260 252 218 L270 308 C218 333 143 333 106 308 Z" fill="#273a8a"/>
+    <path d="M142 252 L120 306 M232 252 L254 306" stroke="#58f2c2" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="188" cy="154" r="86" fill="#f8c9b7"/>
+    <path d="M93 146 C104 64 157 28 218 44 C271 58 308 108 294 178 C276 131 231 88 185 95 C145 101 118 125 93 146 Z" fill="url(#hair)"/>
+    <path d="M111 136 C156 60 237 70 286 160 C249 118 198 110 154 130 C139 137 126 142 111 136 Z" fill="#11192f" opacity="0.34"/>
+    <circle cx="150" cy="164" r="13" fill="#16213d"/>
+    <circle cx="222" cy="164" r="13" fill="#16213d"/>
+    <circle cx="154" cy="160" r="4" fill="#ffffff">
+      <animate attributeName="cy" values="160;158;160" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="226" cy="160" r="4" fill="#ffffff">
+      <animate attributeName="cy" values="160;158;160" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M165 206 C180 218 203 218 218 206" fill="none" stroke="#9a475a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M78 158 C56 142 58 112 80 98" fill="none" stroke="#58f2c2" stroke-width="8" stroke-linecap="round"/>
+    <path d="M300 158 C322 142 320 112 298 98" fill="none" stroke="#58f2c2" stroke-width="8" stroke-linecap="round"/>
+    <rect x="38" y="232" width="100" height="62" rx="12" fill="url(#card)" transform="rotate(-12 88 263)"/>
+    <text x="62" y="259" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#07101f" transform="rotate(-12 88 263)">x402</text>
+    <text x="58" y="279" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#07101f" transform="rotate(-12 88 263)">PAYMENT</text>
+  </g>
+</svg>

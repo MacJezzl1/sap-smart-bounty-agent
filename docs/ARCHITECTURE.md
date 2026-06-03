@@ -2,6 +2,8 @@
 
 The agent is intentionally split into small pieces so the dry-run demo and live bounty run share the same control flow.
 
+![Workflow](../assets/workflow.svg)
+
 ## Runtime Flow
 
 ```mermaid
@@ -22,6 +24,7 @@ flowchart TD
 
 - `src/agent/AutonomousBountyAgent.ts`: orchestrates the end-to-end workflow.
 - `src/agent/SmartPlanner.ts`: ranks SAP candidates, chooses service calls, and builds prompts.
+- `src/agent/BountyScorer.ts`: scores bounty readiness across SAP, Ace, x402, budget, evidence, and live proof.
 - `src/agent/BudgetGuard.ts`: tracks live or estimated USDC spend and blocks over-budget runs.
 - `src/services/SapGateway.ts`: wraps SAP SDK registration, discovery, Sentinel, and metrics calls.
 - `src/services/AceDataCloudGateway.ts`: wraps Ace Data Cloud SDK calls and dry-run fixtures.
@@ -33,3 +36,13 @@ flowchart TD
 Dry run is deterministic and free. Live mode activates only when `AGENT_MODE=live` or the CLI receives `--live`.
 
 The code is written so live-only integrations fail gracefully with explicit receipt fields instead of hiding missing keys.
+
+## GitHub Presentation
+
+The `assets/` folder contains SVG visuals used by the README and showcase docs:
+
+- `hero.svg`
+- `workflow.svg`
+- `scorecard.svg`
+- `terminal-demo.svg`
+- `anime-agent.svg`
